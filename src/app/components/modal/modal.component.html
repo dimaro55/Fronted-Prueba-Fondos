@@ -1,0 +1,33 @@
+<form [formGroup]="transaccionForm">
+  <div class="grid grid-nogutter col-12 mt-2">
+    <div class="flex flex-column col-12 px-2">
+       <div class="col-12 p-float-label p-0 primary--text">
+        <p-dropdown id="fundId" formControlName="fundId" [options]="fondos" optionLabel="name" optionValue="id"
+          placeholder="Seleccione" [filter]="true" filterBy="name" styleClass="w-full border-10"></p-dropdown>
+        <label for="fundId" class="primary--text">Fondo</label>
+      </div>
+       <div class="my-3"></div>
+       <div class="col-12 p-float-label p-0 primary--text">
+        <p-dropdown id="clientId" formControlName="clientId" [options]="clientes" optionLabel="name" optionValue="id"
+          placeholder="Seleccione" [filter]="true" filterBy="name" styleClass="w-full border-10"></p-dropdown>
+        <label for="clientId" class="primary--text">Cliente</label>
+      </div>
+      <div class="my-3"></div>
+      <div class="col-12 p-float-label p-0 primary--text">
+        <input id="amount" type="text" pInputText formControlName="amount"
+          class="col-12 primary--text border-10" />
+        <label for="amount" class="primary--text">Valor</label>
+      </div>
+      <div class="my-3"></div>
+      <div class="col-12 p-float-label p-0 primary--text">
+        <p-dropdown id="methodNotification" formControlName="methodNotification" [options]="tipoNotificacion" optionLabel="name" optionValue="id"
+          placeholder="Seleccione" [filter]="true" filterBy="name" styleClass="w-full border-10"></p-dropdown>
+        <label for="methodNotification" class="primary--text">Tipo de notificacion</label>
+      </div>
+    </div>
+  <div class="col-12 mt-4 text-center">
+    <p-button [ngClass]="transaccionForm.invalid ? 'opacity-60' : ''" label="Guardar" class="app-button-v1"
+      (onClick)="guardar()" />
+  </div>
+  </div>
+</form>

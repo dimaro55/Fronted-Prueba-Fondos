@@ -1,0 +1,34 @@
+<h1>Historial Transacciones</h1>
+
+<p-button label="Nueva Transaccion" (click)="openModal()" />
+<p-table [value]="transacciones" #pt [tableStyle]="{ 'min-width': '20rem' }">
+    <ng-template pTemplate="header">
+        <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Vinculacion</th>
+            <th scope="col">Fondo</th>
+            <th scope="col">Categoria Fondo</th>
+            <th scope="col">Cliente</th>
+            <th scope="col">Tipo Transaccion</th>
+            <th scope="col">Valor</th>
+            <th scope="col">Fecha</th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-transaccion>
+        <tr>
+            <td>{{ transaccion.id }}</td>
+            <td>{{ transaccion.linkageId }}</td>
+            <td>{{ obtenerFondoPorId(transaccion.fundId)?.name }}</td>
+            <td>{{ obtenerFondoPorId(transaccion.fundId)?.category }}</td>
+            <td>{{ obtenerClientePorId(transaccion.clientId)?.name }}</td>
+            <td>{{ transaccion.type }}</td>
+            <td>{{ transaccion.amount | currency }}</td>
+            <td>{{ transaccion.dateCreation | date }}</td>
+        </tr>
+    </ng-template>
+</p-table>
+
+<p-dialog header="Crear Transaccion" [modal]="true" [style]="{ 'min-width': '65rem' }"
+    [breakpoints]="{ '400px': '20vw' }" [(visible)]="showModal">
+    <app-modal (closeModal)="closeModal()"></app-modal>
+</p-dialog>
